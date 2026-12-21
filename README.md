@@ -17,7 +17,11 @@ App para Windows que mostra na **bandeja do sistema** o tipo e a **% de bateria*
 - Windows 10 (19041+) ou Windows 11
 - [.NET 10 SDK](https://dotnet.microsoft.com/download/dotnet/10.0)
 
-## Como rodar
+## Instalar
+
+Baixe o `IndicadorBluetooth-Setup-X.Y.Z.exe` na página de [Releases](https://github.com/GustavoPix/indicador-bluetooth/releases).
+
+## Como rodar (desenvolvimento)
 
 ```powershell
 dotnet run --project src/IndicadorBluetooth
@@ -28,6 +32,25 @@ dotnet run --project src/IndicadorBluetooth
 ```powershell
 dotnet test tests/IndicadorBluetooth.Core.Tests
 ```
+
+## Publicar uma versão
+
+```mermaid
+flowchart LR
+    A[Actions > 💥prod💥<br/>Run workflow na main] --> B[Testes]
+    B --> C[dotnet publish]
+    C --> D[Instalador .exe<br/>Inno Setup]
+    D --> E[Tag vX.Y.Z]
+    E --> F[Release com o .exe]
+```
+
+1. No GitHub, abra **Actions > 💥prod💥 > Run workflow**.
+2. Escolha a branch `main` e digite a versão (ex.: `1.0.0`).
+3. Ao terminar, a release `v1.0.0` aparece em Releases com o instalador.
+
+## Branches
+
+Toda branch de PR deve seguir o padrão **`feat/descricao`** (ex.: `feat/tela-sobre`). PRs fora do padrão são reprovados pelo check **Nome da branch**.
 
 ## Onde ficam os dados
 

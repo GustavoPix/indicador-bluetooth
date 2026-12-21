@@ -17,6 +17,8 @@ e marque as caixas do plano conforme as etapas forem concluídas.
 - Código simples e direto, sem abstrações desnecessárias.
 - **Sempre perguntar antes de executar comandos** (build, testes, instalação de pacotes, git push).
   Explique em uma linha o que o comando faz e espere o "ok".
+- **Sempre abrir PR:** toda mudança de código termina com um PR para a `main`.
+  Nunca fazer push direto na `main`.
 
 ## Stack
 
@@ -49,6 +51,11 @@ src/
     Services/                  DeviceRepository, SettingsRepository, DeviceTypeDetector
 tests/
   IndicadorBluetooth.Core.Tests/
+installer/
+  IndicadorBluetooth.iss       script do instalador (Inno Setup)
+.github/workflows/
+  release.yml                  💥prod💥: tag + release com o instalador
+  branch-name.yml              exige branch feat/descricao
 docs/
   PLANO.md
 ```
@@ -64,9 +71,17 @@ dotnet run --project src/IndicadorBluetooth        # abre o app (só Windows)
 O build do app WinUI só funciona no Windows. No ambiente Linux do Claude dá para
 compilar e testar apenas o projeto `Core`.
 
+## Release
+
+O workflow **💥prod💥** (`.github/workflows/release.yml`) roda manualmente na `main`:
+testes → `dotnet publish` → instalador com Inno Setup (`installer/IndicadorBluetooth.iss`)
+→ tag `vX.Y.Z` → release no GitHub com o `IndicadorBluetooth-Setup-X.Y.Z.exe`.
+
 ## Convenções
 
 - Nomes de código em inglês; textos da interface em português.
 - Lógica fica no `Core` (testável); a camada de UI só chama os serviços.
+- **Branches sempre no padrão `feat/descricao`** (minúsculas, números e hífens, ex.: `feat/tela-sobre`).
+  O workflow `Nome da branch` reprova PRs fora do padrão. Vale também para as branches do Claude.
 - Um commit por etapa do plano, mensagem curta em português.
 - Não comitar segredos, binários (`bin/`, `obj/`) nem arquivos `*.user`.
