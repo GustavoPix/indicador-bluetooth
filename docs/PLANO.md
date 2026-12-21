@@ -189,7 +189,7 @@ Cada fase termina com algo que dá para ver funcionando.
 
 ### Fase 6: Tela Sobre
 - [ ] Nome, versão (lida do assembly) e ícone do app
-- [ ] **Créditos do autor** (dados a confirmar com o Gustavo, ver seção 8)
+- [ ] **Créditos do autor**: nome, site e GitHub (ver seção 8)
 - [ ] Links clicáveis (GitHub etc.)
 - **Pronto quando:** a tela mostra os créditos confirmados.
 
@@ -231,14 +231,12 @@ gantt
 
 ---
 
-## 8. Pendências com o Gustavo
+## 8. Créditos da tela Sobre
 
-**Créditos da tela Sobre**: quais dados exibir? Sugestões:
+| Campo | Valor |
+|---|---|
+| Nome | Gustavo |
+| Site | `[SITE A DEFINIR]` |
+| GitHub | [github.com/GustavoPix](https://github.com/GustavoPix) |
 
-- Nome que aparece como autor
-- GitHub (ex.: `github.com/GustavoPix`)
-- Site, LinkedIn ou e-mail de contato (opcional)
-- Ano e licença (ex.: MIT)
-- Texto curto (ex.: "Feito por …")
-
-Enquanto não houver resposta, a tela Sobre usa o texto provisório `[CRÉDITOS A DEFINIR]`.
+Pendente: endereço do site.
