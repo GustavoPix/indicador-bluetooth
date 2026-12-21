@@ -1,0 +1,20 @@
+# Regra de branch: toda branch de PR precisa seguir o padrão feat/descricao.
+name: Nome da branch
+
+on:
+  pull_request:
+    types: [opened, reopened, synchronize, edited]
+
+jobs:
+  verificar:
+    runs-on: ubuntu-latest
+    steps:
+      - name: A branch deve começar com feat/
+        env:
+          BRANCH: ${{ github.head_ref }}
+        run: |
+          if [[ ! "$BRANCH" =~ ^feat/[a-z0-9][a-z0-9-]*$ ]]; then
+            echo "::error::A branch '$BRANCH' não segue o padrão feat/descricao (letras minúsculas, números e hífens). Exemplo: feat/tela-sobre"
+            exit 1
+          fi
+          echo "Branch '$BRANCH' ok."

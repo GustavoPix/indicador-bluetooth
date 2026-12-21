@@ -1,0 +1,71 @@
+# 💥prod💥: gera o instalador .exe, cria a tag vX.Y.Z e publica a release.
+# Como rodar: GitHub > Actions > 💥prod💥 > Run workflow (na branch main) > informe a versão.
+name: 💥prod💥
+
+on:
+  workflow_dispatch:
+    inputs:
+      versao:
+        description: "Versão da release (ex.: 1.0.0)"
+        required: true
+        type: string
+
+permissions:
+  contents: write
+
+concurrency:
+  group: release
+  cancel-in-progress: false
+
+jobs:
+  release:
+    # Só publica a partir da main.
+    if: github.ref == 'refs/heads/main'
+    runs-on: windows-latest
+    env:
+      VERSAO: ${{ inputs.versao }}
+      GH_TOKEN: ${{ github.token }}
+
+    steps:
+      - name: Baixar o código
+        uses: actions/checkout@v4
+
+      - name: Validar a versão
+        shell: pwsh
+        run: |
+          if ($env:VERSAO -notmatch '^\d+\.\d+\.\d+$') {
+            throw "Versão '$env:VERSAO' inválida. Use o formato 1.2.3."
+          }
+          if (git ls-remote --tags origin "refs/tags/v$env:VERSAO") {
+            throw "A tag v$env:VERSAO já existe. Escolha outra versão."
+          }
+
+      - name: Instalar o .NET 10
+        uses: actions/setup-dotnet@v4
+        with:
+          dotnet-version: 10.0.x
+
+      - name: Rodar os testes
+        run: dotnet test tests/IndicadorBluetooth.Core.Tests -c Release
+
+      - name: Publicar o app
+        shell: pwsh
+        run: dotnet publish src/IndicadorBluetooth -c Release -r win-x64 --self-contained true -p:Version=$env:VERSAO -o publish
+
+      - name: Instalar o Inno Setup
+        shell: pwsh
+        run: choco install innosetup -y --no-progress
+
+      - name: Gerar o instalador
+        shell: pwsh
+        run: |
+          & "${env:ProgramFiles(x86)}\Inno Setup 6\ISCC.exe" "/DAppVersion=$env:VERSAO" "/DSourceDir=$PWD\publish" installer\IndicadorBluetooth.iss
+          if ($LASTEXITCODE -ne 0) { throw "O Inno Setup falhou." }
+
+      - name: Criar a tag e a release
+        shell: pwsh
+        run: |
+          gh release create "v$env:VERSAO" "dist\IndicadorBluetooth-Setup-$env:VERSAO.exe" `
+            --target $env:GITHUB_SHA `
+            --title "Indicador Bluetooth v$env:VERSAO" `
+            --generate-notes
