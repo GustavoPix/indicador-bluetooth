@@ -1,0 +1,12 @@
+# Build
+bin/
+obj/
+*.user
+*.suo
+.vs/
+AppPackages/
+BundleArtifacts/
+*.pfx
+
+# Claude (config pessoal)
+.claude/settings.local.json

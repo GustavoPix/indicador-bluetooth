@@ -1,0 +1,23 @@
+{
+  "$schema": "https://json.schemastore.org/claude-code-settings.json",
+  "permissions": {
+    "allow": [
+      "Bash(git status:*)",
+      "Bash(git diff:*)",
+      "Bash(git log:*)",
+      "Bash(ls:*)"
+    ],
+    "ask": [
+      "Bash(dotnet:*)",
+      "Bash(git push:*)",
+      "Bash(git commit:*)",
+      "Bash(winget:*)",
+      "Bash(npm:*)"
+    ],
+    "deny": [
+      "Read(./.env)",
+      "Read(./**/*.pfx)",
+      "Bash(git push --force:*)"
+    ]
+  }
+}
