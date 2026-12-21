@@ -22,7 +22,7 @@ e marque as caixas do plano conforme as etapas forem concluídas.
 
 | Item | Escolha |
 |---|---|
-| Linguagem | C# / .NET 8 |
+| Linguagem | C# / .NET 10 (LTS) |
 | UI | WinUI 3 (Windows App SDK) |
 | Ícone na bandeja | `H.NotifyIcon.WinUI` |
 | Bluetooth | `Windows.Devices.Enumeration` + `Windows.Devices.Bluetooth` (WinRT) |
@@ -40,8 +40,10 @@ src/
   IndicadorBluetooth/          app WinUI 3 (telas, tray, startup)
     Views/                     MainWindow, DeviceEditDialog, SettingsPage, AboutPage
     Tray/                      TrayService (ícone único ou um por device)
-    Bluetooth/                 BluetoothWatcher, BatteryReader (APIs WinRT, só Windows)
-    Assets/Icons/              ícones por tipo de dispositivo
+    Bluetooth/                 BluetoothMonitor, BatteryReader (APIs WinRT, só Windows)
+    Helpers/                   ícones por tipo, iniciar com Windows, instância única
+    Assets/                    ícone do app (app.ico / app.png)
+    Credits.cs                 dados da tela Sobre
   IndicadorBluetooth.Core/     regras sem UI e sem WinRT (roda em qualquer SO)
     Models/                    Device, DeviceType, AppSettings
     Services/                  DeviceRepository, SettingsRepository, DeviceTypeDetector
@@ -54,10 +56,9 @@ docs/
 ## Comandos (rodar só depois de perguntar)
 
 ```powershell
-dotnet restore
-dotnet build
-dotnet test
-dotnet run --project src/IndicadorBluetooth
+dotnet test tests/IndicadorBluetooth.Core.Tests    # testes (roda em qualquer SO)
+dotnet build IndicadorBluetooth.sln                # build completo (só Windows)
+dotnet run --project src/IndicadorBluetooth        # abre o app (só Windows)
 ```
 
 O build do app WinUI só funciona no Windows. No ambiente Linux do Claude dá para
