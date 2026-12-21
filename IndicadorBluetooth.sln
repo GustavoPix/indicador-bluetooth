@@ -1,0 +1,34 @@
+
+Microsoft Visual Studio Solution File, Format Version 12.00
+# Visual Studio Version 17
+VisualStudioVersion = 17.0.31903.59
+MinimumVisualStudioVersion = 10.0.40219.1
+Project("{9A19103F-16F7-4668-BE54-9A1E7A4F7556}") = "IndicadorBluetooth", "src\IndicadorBluetooth\IndicadorBluetooth.csproj", "{55BF5A4F-CC16-5C32-B194-D58D9083FD0A}"
+EndProject
+Project("{9A19103F-16F7-4668-BE54-9A1E7A4F7556}") = "IndicadorBluetooth.Core", "src\IndicadorBluetooth.Core\IndicadorBluetooth.Core.csproj", "{A295704B-DED6-5859-B302-4F646D3C9008}"
+EndProject
+Project("{9A19103F-16F7-4668-BE54-9A1E7A4F7556}") = "IndicadorBluetooth.Core.Tests", "tests\IndicadorBluetooth.Core.Tests\IndicadorBluetooth.Core.Tests.csproj", "{A31BFE01-F232-554C-907B-361AC615E1C1}"
+EndProject
+Global
+	GlobalSection(SolutionConfigurationPlatforms) = preSolution
+		Debug|x64 = Debug|x64
+		Release|x64 = Release|x64
+	EndGlobalSection
+	GlobalSection(ProjectConfigurationPlatforms) = postSolution
+		{55BF5A4F-CC16-5C32-B194-D58D9083FD0A}.Debug|x64.ActiveCfg = Debug|x64
+		{55BF5A4F-CC16-5C32-B194-D58D9083FD0A}.Debug|x64.Build.0 = Debug|x64
+		{55BF5A4F-CC16-5C32-B194-D58D9083FD0A}.Release|x64.ActiveCfg = Release|x64
+		{55BF5A4F-CC16-5C32-B194-D58D9083FD0A}.Release|x64.Build.0 = Release|x64
+		{A295704B-DED6-5859-B302-4F646D3C9008}.Debug|x64.ActiveCfg = Debug|Any CPU
+		{A295704B-DED6-5859-B302-4F646D3C9008}.Debug|x64.Build.0 = Debug|Any CPU
+		{A295704B-DED6-5859-B302-4F646D3C9008}.Release|x64.ActiveCfg = Release|Any CPU
+		{A295704B-DED6-5859-B302-4F646D3C9008}.Release|x64.Build.0 = Release|Any CPU
+		{A31BFE01-F232-554C-907B-361AC615E1C1}.Debug|x64.ActiveCfg = Debug|Any CPU
+		{A31BFE01-F232-554C-907B-361AC615E1C1}.Debug|x64.Build.0 = Debug|Any CPU
+		{A31BFE01-F232-554C-907B-361AC615E1C1}.Release|x64.ActiveCfg = Release|Any CPU
+		{A31BFE01-F232-554C-907B-361AC615E1C1}.Release|x64.Build.0 = Release|Any CPU
+	EndGlobalSection
+	GlobalSection(SolutionProperties) = preSolution
+		HideSolutionNode = FALSE
+	EndGlobalSection
+EndGlobal

@@ -46,7 +46,7 @@ flowchart LR
 
 | Item | Escolha | Por quê |
 |---|---|---|
-| Linguagem | C# / .NET 8 | Acesso direto às APIs do Windows |
+| Linguagem | C# / .NET 10 (LTS) | Acesso direto às APIs do Windows |
 | UI | WinUI 3 (Windows App SDK) | Visual moderno do Windows 11 |
 | Bandeja | [H.NotifyIcon.WinUI](https://www.nuget.org/packages/H.NotifyIcon.WinUI) | WinUI não tem tray icon nativo |
 | Bluetooth | `Windows.Devices.Enumeration`, `Windows.Devices.Bluetooth` | APIs oficiais (WinRT) |
@@ -151,46 +151,48 @@ Fechar a janela só esconde (o app continua na bandeja).
 
 Cada fase termina com algo que dá para ver funcionando.
 
+> **Status:** fases 1 a 6 com código pronto. Falta validar no Windows (build da interface e teste com dispositivos reais).
+
 ### Fase 1: Base do projeto
-- [ ] Criar a solução `IndicadorBluetooth.sln` com os projetos `IndicadorBluetooth` (WinUI 3), `IndicadorBluetooth.Core` e `IndicadorBluetooth.Core.Tests`
-- [ ] Modelos `Device`, `DeviceType`, `AppSettings`, `TrayMode`
-- [ ] `DeviceRepository` (ler/salvar `devices.json`) com testes
-- [ ] `SettingsRepository` (ler/salvar `settings.json`) com testes
+- [x] Criar a solução `IndicadorBluetooth.sln` com os projetos `IndicadorBluetooth` (WinUI 3), `IndicadorBluetooth.Core` e `IndicadorBluetooth.Core.Tests`
+- [x] Modelos `Device`, `DeviceType`, `AppSettings`, `TrayMode`
+- [x] `DeviceRepository` (ler/salvar `devices.json`) com testes
+- [x] `SettingsRepository` (ler/salvar `settings.json`) com testes
 - **Pronto quando:** `dotnet test` passa e o app abre uma janela vazia.
 
 ### Fase 2: Detectar devices e bateria
-- [ ] `BluetoothWatcher` (no projeto do app, pasta `Bluetooth/`) com `DeviceWatcher` (eventos conectou/desconectou)
-- [ ] `BatteryReader`: GATT Battery Service (BLE) e propriedade PnP (clássico)
-- [ ] `DeviceTypeDetector` no `Core` (com testes): detecção automática do tipo pelo *Class of Device* / *Appearance* e pelo nome (ex.: "DualSense" → PS, "Xbox" → Xbox)
-- [ ] Atualizar `LastConnected` e a % a cada N segundos (padrão 60 s)
+- [x] `BluetoothMonitor` (no projeto do app, pasta `Bluetooth/`) com `DeviceWatcher` (eventos conectou/desconectou)
+- [x] `BatteryReader`: GATT Battery Service (BLE) e propriedade PnP (clássico)
+- [x] `DeviceTypeDetector` no `Core` (com testes): detecção automática do tipo pelo *Class of Device* / *Appearance* e pelo nome (ex.: "DualSense" → PS, "Xbox" → Xbox)
+- [x] Atualizar `LastConnected` e a % a cada N segundos (padrão 30 s)
 - **Pronto quando:** conectar um fone mostra nome, tipo e % no log.
 
 ### Fase 3: Ícones na bandeja
-- [ ] Desenhar os 7 ícones de tipo (SVG → ICO 16/20/24/32 px, claro e escuro)
-- [ ] `TrayService` gera o ícone com a % sobreposta (ex.: "82")
-- [ ] Modo **um por device**: cria/remove ícones conforme conecta/desconecta
-- [ ] Clique esquerdo abre a janela; menu com Abrir / Configurações / Sair
-- [ ] Cor de alerta quando bateria ≤ 20%
+- [x] Ícones de tipo desenhados com a fonte de símbolos do Windows (Segoe Fluent Icons), claros ou escuros conforme a barra de tarefas; PS em azul, Xbox em verde
+- [x] `TrayService` gera o ícone com a % sobreposta (ex.: "82")
+- [x] Modo **um por device**: cria/remove ícones conforme conecta/desconecta
+- [x] Clique esquerdo abre a janela; menu com Abrir / Configurações / Sair
+- [x] Cor de alerta quando bateria ≤ 20%
 - **Pronto quando:** conectar um device faz aparecer seu ícone com a % na bandeja.
 
 ### Fase 4: Lista e edição
-- [ ] Tela **Dispositivos** com todos os devices já vistos (conectados no topo)
-- [ ] Diálogo **Editar**: nome e ícone
-- [ ] **Excluir** com confirmação
-- [ ] A lista atualiza sozinha quando a bateria muda
+- [x] Tela **Dispositivos** com todos os devices já vistos (conectados no topo)
+- [x] Diálogo **Editar**: nome e ícone
+- [x] **Excluir** com confirmação
+- [x] A lista atualiza sozinha quando a bateria muda
 - **Pronto quando:** dá para renomear, trocar ícone e excluir, e isso reflete na bandeja.
 
 ### Fase 5: Configurações
-- [ ] Opção **ícone único / um por device** (troca na hora, sem reiniciar)
-- [ ] Opção **iniciar com o Windows** (chave `HKCU\...\Run` se não empacotado; `StartupTask` se MSIX)
-- [ ] Iniciar minimizado na bandeja quando aberto pelo Windows (`--tray`)
-- [ ] Impedir duas instâncias abertas ao mesmo tempo
+- [x] Opção **ícone único / um por device** (troca na hora, sem reiniciar)
+- [x] Opção **iniciar com o Windows** (chave `HKCU\...\Run`)
+- [x] Iniciar minimizado na bandeja quando aberto pelo Windows (`--tray`)
+- [x] Impedir duas instâncias abertas ao mesmo tempo
 - **Pronto quando:** reiniciar o PC abre o app direto na bandeja.
 
 ### Fase 6: Tela Sobre
-- [ ] Nome, versão (lida do assembly) e ícone do app
-- [ ] **Créditos do autor** (dados a confirmar com o Gustavo, ver seção 8)
-- [ ] Links clicáveis (GitHub etc.)
+- [x] Nome, versão (lida do assembly) e ícone do app
+- [x] **Créditos do autor**: nome, site e GitHub (ver seção 8)
+- [x] Links clicáveis (GitHub etc.)
 - **Pronto quando:** a tela mostra os créditos confirmados.
 
 ### Fase 7: Acabamento e distribuição
@@ -231,14 +233,12 @@ gantt
 
 ---
 
-## 8. Pendências com o Gustavo
+## 8. Créditos da tela Sobre
 
-**Créditos da tela Sobre**: quais dados exibir? Sugestões:
+| Campo | Valor |
+|---|---|
+| Nome | Gustavo |
+| Site | `[SITE A DEFINIR]` |
+| GitHub | [github.com/GustavoPix](https://github.com/GustavoPix) |
 
-- Nome que aparece como autor
-- GitHub (ex.: `github.com/GustavoPix`)
-- Site, LinkedIn ou e-mail de contato (opcional)
-- Ano e licença (ex.: MIT)
-- Texto curto (ex.: "Feito por …")
-
-Enquanto não houver resposta, a tela Sobre usa o texto provisório `[CRÉDITOS A DEFINIR]`.
+Pendente: endereço do site.

@@ -1,0 +1,24 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Page
+    x:Class="IndicadorBluetooth.Views.SettingsPage"
+    xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
+
+    <ScrollViewer>
+        <StackPanel Padding="24" Spacing="24" MaxWidth="640" HorizontalAlignment="Left">
+            <TextBlock Text="Configurações" Style="{StaticResource TitleTextBlockStyle}" />
+
+            <RadioButtons x:Name="TrayModeRadios" Header="Ícones na bandeja" SelectionChanged="TrayMode_Changed">
+                <x:String>Um ícone para cada dispositivo</x:String>
+                <x:String>Um ícone único para todos</x:String>
+            </RadioButtons>
+
+            <ToggleSwitch x:Name="StartupSwitch" Header="Iniciar junto com o Windows"
+                          OnContent="Sim" OffContent="Não" Toggled="Startup_Toggled" />
+
+            <NumberBox x:Name="RefreshBox" Header="Atualizar a bateria a cada (segundos)"
+                       Minimum="5" Maximum="600" SmallChange="5" Width="240" HorizontalAlignment="Left"
+                       SpinButtonPlacementMode="Inline" ValueChanged="Refresh_Changed" />
+        </StackPanel>
+    </ScrollViewer>
+</Page>
