@@ -5,11 +5,10 @@ public static class Credits
 {
     public const string AuthorName = "Gustavo";
 
-    /// <summary>Texto do site. Troque quando tiver o endereço.</summary>
-    public const string SiteText = "[SITE A DEFINIR]";
+    public const string SiteText = "gustavo-carvalho.com";
 
     /// <summary>Endereço do site (vazio = mostra só o texto, sem link).</summary>
-    public const string SiteUrl = "";
+    public const string SiteUrl = "https://gustavo-carvalho.com";
 
     public const string GitHubText = "github.com/GustavoPix";
     public const string GitHubUrl = "https://github.com/GustavoPix";
