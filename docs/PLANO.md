@@ -198,7 +198,8 @@ Cada fase termina com algo que dá para ver funcionando.
 ### Fase 7: Acabamento e distribuição
 - [ ] Tema claro/escuro seguindo o Windows
 - [ ] Tratamento de erros (Bluetooth desligado, device sem bateria)
-- [ ] Gerar instalador (MSIX ou executável único)
+- [x] Gerar instalador `.exe` (Inno Setup) e release automática pelo workflow 💥prod💥
+- [x] Regra de branch `feat/descricao` checada em cada PR
 - [ ] GitHub Actions: build e testes a cada PR
 - [ ] Atualizar o README com prints e como instalar
 
@@ -238,7 +239,6 @@ gantt
 | Campo | Valor |
 |---|---|
 | Nome | Gustavo |
-| Site | `[SITE A DEFINIR]` |
+| Site | [gustavo-carvalho.com](https://gustavo-carvalho.com) |
 | GitHub | [github.com/GustavoPix](https://github.com/GustavoPix) |
 
-Pendente: endereço do site.

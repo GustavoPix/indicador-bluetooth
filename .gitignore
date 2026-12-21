@@ -10,3 +10,7 @@ BundleArtifacts/
 
 # Claude (config pessoal)
 .claude/settings.local.json
+
+# Release
+publish/
+dist/
