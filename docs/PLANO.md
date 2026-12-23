@@ -139,7 +139,7 @@ classDiagram
 
 | Modo | Comportamento |
 |---|---|
-| **Um por device** | Cada device conectado tem dois ícones lado a lado: o do tipo e o da % |
+| **Um por device** | Cada device conectado tem seu ícone com a % desenhada nele |
 | **Ícone único** | Um ícone só; o tooltip lista todos ("Fone 82% · Mouse 45%") e mostra o de menor bateria |
 
 Menu do botão direito: **Abrir**, **Configurações**, **Sair**. Clique esquerdo: abre a janela.
@@ -169,7 +169,7 @@ Cada fase termina com algo que dá para ver funcionando.
 
 ### Fase 3: Ícones na bandeja
 - [x] Ícones de tipo desenhados com a fonte de símbolos do Windows (Segoe Fluent Icons), todos brancos (pretos só se a barra de tarefas for clara)
-- [x] `TrayService` usa dois ícones por device, lado a lado: símbolo do tipo e % (ex.: "82")
+- [x] `TrayService` gera um ícone por device: símbolo do tipo em cima e % embaixo (ex.: "82"), sem margens
 - [x] Modo **um por device**: cria/remove ícones conforme conecta/desconecta
 - [x] Clique esquerdo abre a janela; menu com Abrir / Configurações / Sair
 - [x] Cor de alerta quando bateria ≤ 20%
