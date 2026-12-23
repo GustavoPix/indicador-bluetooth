@@ -62,7 +62,7 @@ flowchart LR
 |---|---|---|
 | BLE (mouse, alguns fones, controle Xbox novo) | GATT **Battery Service** (`0x180F`) | API oficial `GattServiceUuids.Battery` |
 | Bluetooth clássico (fones, celular) | Propriedade PnP `{104EA319-6EE2-4701-BD47-8DDBF425BBE5} 2` | É a mesma que o Windows mostra em Configurações |
-| Controle PS (DualShock/DualSense) | Relatório HID do controle | Fase opcional, pode ficar sem % no início |
+| DualSense | Relatório HID do controle (`DualSenseBattery`) | Informa em faixas de 10%. O DualShock 4 ainda não é lido |
 | Sem suporte | Mostrar "—" no lugar da % | Nem todo device informa bateria |
 
 Referências: [GattServiceUuids.Battery](https://learn.microsoft.com/en-us/uwp/api/windows.devices.bluetooth.genericattributeprofile.gattserviceuuids.battery),
@@ -168,8 +168,8 @@ Cada fase termina com algo que dá para ver funcionando.
 - **Pronto quando:** conectar um fone mostra nome, tipo e % no log.
 
 ### Fase 3: Ícones na bandeja
-- [x] Ícones de tipo desenhados com a fonte de símbolos do Windows (Segoe Fluent Icons), claros ou escuros conforme a barra de tarefas; PS em azul, Xbox em verde
-- [x] `TrayService` gera o ícone com a % sobreposta (ex.: "82")
+- [x] Ícones de tipo desenhados com a fonte de símbolos do Windows (Segoe Fluent Icons), todos brancos (pretos só se a barra de tarefas for clara)
+- [x] `TrayService` gera um ícone por device: símbolo do tipo em cima e % embaixo (ex.: "82"), sem margens
 - [x] Modo **um por device**: cria/remove ícones conforme conecta/desconecta
 - [x] Clique esquerdo abre a janela; menu com Abrir / Configurações / Sair
 - [x] Cor de alerta quando bateria ≤ 20%
@@ -228,8 +228,8 @@ gantt
 | Risco | Impacto | O que fazer |
 |---|---|---|
 | Device não informa bateria | Sem % na bandeja | Mostrar só o ícone do tipo e "—" |
-| Controle PS só informa bateria via HID | Sem % para PS no início | Deixar como fase opcional depois da 7 |
-| Muitos ícones na bandeja | Bandeja poluída | Modo **ícone único** |
+| Controle PS só informa bateria via HID | Sem % se o Windows não iniciar o HID do controle (erro 10) | Desligar e ligar o Bluetooth do PC |
+| Muitos ícones na bandeja | Bandeja poluída; o Windows esconde ícones novos no "^" | Modo **ícone único** |
 | Build WinUI só no Windows | Claude não testa a UI na nuvem | Testes no `Core`; UI testada pelo Gustavo |
 
 ---

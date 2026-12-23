@@ -32,12 +32,11 @@
                         </Grid.ColumnDefinitions>
 
                         <!-- Ícone do tipo + selo PS/XB -->
-                        <Grid Width="44" Height="44" CornerRadius="22"
-                              Background="{ThemeResource CardBackgroundFillColorSecondaryBrush}">
-                            <FontIcon Glyph="{x:Bind Glyph}" FontSize="22" Foreground="{x:Bind GlyphBrush}" />
+                        <Grid Width="44" Height="44">
+                            <Border CornerRadius="22" Background="{ThemeResource CardBackgroundFillColorSecondaryBrush}" />
+                            <FontIcon Glyph="{x:Bind Glyph}" FontSize="22" />
                             <TextBlock Text="{x:Bind Badge}" FontSize="10" FontWeight="Bold"
-                                       Foreground="{x:Bind GlyphBrush}"
-                                       HorizontalAlignment="Right" VerticalAlignment="Bottom" Margin="0,0,2,2" />
+                                       HorizontalAlignment="Right" VerticalAlignment="Bottom" Margin="0,0,-2,0" />
                         </Grid>
 
                         <StackPanel Grid.Column="1" VerticalAlignment="Center">
