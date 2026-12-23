@@ -1,3 +1,4 @@
+using System.Drawing;
 using System.Security.Cryptography;
 using System.Text;
 using H.NotifyIcon;
@@ -11,14 +12,17 @@ namespace IndicadorBluetooth.Tray;
 
 /// <summary>
 /// Cuida dos ícones na bandeja do sistema.
-/// - Modo "um por dispositivo": um ícone para cada dispositivo conectado.
-/// - Modo "ícone único": um ícone com o dispositivo de menor bateria; o tooltip lista todos.
+/// Cada dispositivo usa dois ícones lado a lado: o símbolo do tipo e a % de bateria.
+/// O Windows dá um espaço pequeno e fixo por ícone; separados, os dois ficam legíveis.
+/// - Modo "um por dispositivo": um par para cada dispositivo conectado.
+/// - Modo "ícone único": um par só, com o dispositivo de menor bateria; o tooltip lista todos.
 /// - Nenhum conectado: um ícone de Bluetooth, para o app continuar acessível.
 /// </summary>
 public sealed class TrayService : IDisposable
 {
     private const string SingleKey = "__single__";
     private const string EmptyKey = "__empty__";
+    private const string BatterySuffix = "#battery";
     private const int MaxTooltip = 127; // limite do Windows
 
     private readonly DeviceRepository _devices;
@@ -44,22 +48,22 @@ public sealed class TrayService : IDisposable
     public void Refresh()
     {
         var connected = _devices.GetConnected();
-        var wanted = new Dictionary<string, (DeviceType? Type, int? Percent, string Tooltip)>();
+        var wanted = new Dictionary<string, (Func<Icon> Draw, string Tooltip)>();
 
         if (connected.Count == 0)
         {
-            wanted[EmptyKey] = (null, null, "Indicador Bluetooth: nenhum dispositivo conectado");
+            wanted[EmptyKey] = (() => TrayIconRenderer.RenderSymbol(null), "Indicador Bluetooth: nenhum dispositivo conectado");
         }
         else if (_settings.Settings.TrayMode == TrayMode.Single)
         {
             var lowest = connected.OrderBy(d => d.BatteryPercent ?? 101).First();
             var lines = connected.Select(d => $"{d.DisplayName}: {d.BatteryText}");
-            wanted[SingleKey] = (lowest.DisplayType, lowest.BatteryPercent, string.Join("\n", lines));
+            AddPair(SingleKey, lowest, string.Join("\n", lines));
         }
         else
         {
             foreach (var d in connected)
-                wanted[d.Id] = (d.DisplayType, d.BatteryPercent, $"{d.DisplayName}: {d.BatteryText}");
+                AddPair(d.Id, d, $"{d.DisplayName}: {d.BatteryText}");
         }
 
         // Remove os ícones que não precisam mais existir.
@@ -72,7 +76,7 @@ public sealed class TrayService : IDisposable
         // Cria ou atualiza os que ficam.
         foreach (var (key, info) in wanted)
         {
-            var icon = TrayIconRenderer.Render(info.Type, info.Percent);
+            var icon = info.Draw();
             var tooltip = info.Tooltip.Length > MaxTooltip ? info.Tooltip[..(MaxTooltip - 1)] + "…" : info.Tooltip;
 
             if (_icons.TryGetValue(key, out var existing))
@@ -87,9 +91,17 @@ public sealed class TrayService : IDisposable
                 _icons[key] = Create(key, icon, tooltip);
             }
         }
+
+        // Símbolo + %. Sem bateria conhecida, só o símbolo.
+        void AddPair(string key, Device d, string tooltip)
+        {
+            wanted[key] = (() => TrayIconRenderer.RenderSymbol(d.DisplayType), tooltip);
+            if (d.BatteryPercent is int percent)
+                wanted[key + BatterySuffix] = (() => TrayIconRenderer.RenderPercent(percent), tooltip);
+        }
     }
 
-    private TaskbarIcon Create(string key, System.Drawing.Icon icon, string tooltip)
+    private TaskbarIcon Create(string key, Icon icon, string tooltip)
     {
         var tray = new TaskbarIcon
         {

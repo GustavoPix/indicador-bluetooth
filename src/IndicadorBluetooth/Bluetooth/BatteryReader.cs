@@ -8,7 +8,8 @@ namespace IndicadorBluetooth.Bluetooth;
 /// <summary>
 /// Lê a bateria de um dispositivo Bluetooth. Tenta, nesta ordem:
 /// 1. A propriedade de bateria do Windows (a mesma de Configurações > Bluetooth).
-/// 2. O serviço de bateria GATT (0x180F), para dispositivos BLE.
+/// 2. O próprio controle, quando é um DualSense (ele não informa a bateria ao Windows).
+/// 3. O serviço de bateria GATT (0x180F), para dispositivos BLE.
 /// Devolve null quando o dispositivo não informa bateria.
 /// </summary>
 public static class BatteryReader
@@ -20,7 +21,7 @@ public static class BatteryReader
     {
         if (containerId is Guid id)
         {
-            var value = await ReadFromWindowsAsync(id);
+            var value = await ReadFromWindowsAsync(id) ?? await DualSenseBattery.ReadAsync(id);
             if (value is not null) return value;
         }
 
